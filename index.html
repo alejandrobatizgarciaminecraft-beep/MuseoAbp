@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- START: META & HEAD MODULE -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AtizoKranos | Museo Web Interactivo</title>
+    
+    <!-- Importación de Tipografía: Usamos 'Inter' por su legibilidad en UI moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Vinculación de Estilos -->
+    <link rel="stylesheet" href="Style.css">
+    <!-- END: META & HEAD MODULE -->
+</head>
+
+<body>
+
+    <!-- START: HEADER & NAVIGATION MODULE -->
+    <!-- Usamos <header> para contenido introductorio del sitio -->
+    <header class="site-header">
+        <div class="container header-content">
+            <!-- Logo semántico -->
+            <a href="index.html" class="logo">AtizoKranos</a>
+            
+            <!-- Navegación semántica -->
+            <nav class="main-nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="HistoriaYCivismo.html" class="nav-link">Historia y Cívica</a></li>
+                    <li><a href="Matematicas.html" class="nav-link">Matemáticas</a></li>
+                    <li><a href="Quimica.html" class="nav-link">Química</a></li>
+                    <li><a href="Español.html" class="nav-link">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- END: HEADER & NAVIGATION MODULE -->
+
+    <main>
+        <!-- START: HERO SECTION MODULE -->
+        <!-- Sección de alto impacto visual. Usamos <section> para agrupar contenido temático -->
+        <section class="hero-section" aria-label="Introducción al museo">
+            <div class="hero-overlay"></div> <!-- Capa para mejorar legibilidad del texto -->
+            <div class="container hero-content">
+                <h1 class="hero-title">Explora el Conocimiento <br> <span class="text-gradient">Sin Límites</span></h1>
+                <p class="hero-subtitle">Un viaje inmersivo a través de la ciencia, la historia y el arte.</p>
+                <a href="#galeria" class="btn btn-primary">Comenzar Visita</a>
+            </div>
+        </section>
+        <!-- END: HERO SECTION MODULE -->
+
+        <!-- START: GALLERY GRID MODULE -->
+        <!-- Grid principal de salas -->
+        <section id="galeria" class="gallery-section">
+            <div class="container">
+                <h2 class="section-title">Salas del Museo</h2>
+                
+                <!-- Contenedor Grid: La magia del layout responsive ocurre aquí -->
+                <div class="cards-grid">
+                    
+                    <!-- Tarjeta 1: Cívica -->
+                    <article class="card card-civica">
+                        <div class="card-content">
+                            <h3>Historia y Cívica</h3>
+                            <p>Descubre los eventos que forjaron nuestra sociedad.</p>
+                            <a href="HistoriaYCivismo.html" class="card-link">Entrar &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2: Matemáticas -->
+                    <article class="card card-mate">
+                        <div class="card-content">
+                            <h3>Matemáticas</h3>
+                            <p>El lenguaje universal del universo y la lógica.</p>
+                            <a href="Matematicas.html" class="card-link">Entrar &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3: Química -->
+                    <article class="card card-quimica">
+                        <div class="card-content">
+                            <h3>Química</h3>
+                            <p>La materia, la energía y las reacciones que nos rodean.</p>
+                            <a href="Quimica.html" class="card-link">Entrar &rarr;</a>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 4: Español -->
+                    <article class="card card-espanol">
+                        <div class="card-content">
+                            <h3>Español</h3>
+                            <p>El poder de la palabra, la literatura y la expresión.</p>
+                            <a href="Español.html" class="card-link">Entrar &rarr;</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- END: GALLERY GRID MODULE -->
+    </main>
+
+    <!-- START: FOOTER MODULE -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2023 Museo AtizoKranos. Todos los derechos reservados.</p>
+            <p class="footer-note">Diseñado con Arquitectura Modular.</p>
+        </div>
+    </footer>
+    <!-- END: FOOTER MODULE -->
+
+</body>
+</html>

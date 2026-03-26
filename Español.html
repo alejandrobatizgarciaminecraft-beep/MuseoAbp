@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Español y Literatura | AtizoKranos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style.css">
+
+    <!-- START: SPECIFIC CSS MODULE (ESPANOL) -->
+    <style>
+        /* Tipografía editorial para el cuerpo del texto */
+        .editorial-content {
+            font-family: 'Merriweather', serif; 
+            line-height: 1.8;
+            color: #d1d1d1;
+        }
+
+        .script-accordion {
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+
+        details {
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        details[open] {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+        }
+
+        summary {
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            list-style: none; /* Ocultar triángulo default */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Icono personalizado para el acordeón */
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .script-body {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+        
+        .script-body p {
+            margin-bottom: 1rem;
+        }
+    </style>
+    <!-- END: SPECIFIC CSS MODULE (ESPANOL) -->
+</head>
+<body>
+
+    <!-- REUSE: HEADER MODULE -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">AtizoKranos</a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="HistoriaYCivismo.html">Historia y Cívica</a></li>
+                    <li><a href="Matematicas.html">Matemáticas</a></li>
+                    <li><a href="Quimica.html">Química</a></li>
+                    <li><a href="Español.html" class="active">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- START: CONTENT MODULE (ESPANOL) -->
+        <section class="container" style="padding-top: 6rem;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1 class="hero-title" style="font-size: 3rem;">Archivo de Guiones</h1>
+                <p style="color: var(--text-muted);">Documentación literaria y guiones de producción.</p>
+            </div>
+
+            <div class="script-accordion editorial-content">
+                
+                <!-- Guion 1 -->
+                <details>
+                    <summary>Guion: Historia y Civismo</summary>
+                    <div class="script-body">
+                        <p><strong>Lorem ipsum dolor sit amet.</strong></p>
+                        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi..</p>
+                        <p><em>Lorem ipsum:</em> Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.</p>
+                        <p>Lorem ipsum dolor sit amet consectetur</p>
+                    </div>
+                </details>
+
+                <!-- Guion 2 -->
+                <details>
+                    <summary>Guion: Matematicas</summary>
+                    <div class="script-body">
+                        <p><strong>Lorem ipsum dolor sit amet.</strong></p>
+                        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.</p>
+                        <p><em>Lorem ipsum:</em> Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.</p>
+                        <p>Lorem ipsum dolor sit amet consectetur</p>
+    </div>
+                </details>
+
+                <!-- Guion 3 -->
+                <details>
+                    <summary>Guion: Quimica</summary>
+                    <div class="script-body">
+                        <p><strong>Lorem ipsum dolor sit amet.</strong></p>
+                        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.</p>
+                        <p><em>Lorem ipsum:</em> Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.</p>
+                        <p>Lorem ipsum dolor sit amet consectetur</p>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+        <!-- END: CONTENT MODULE (ESPANOL) -->
+    </main>
+
+    <!-- REUSE: FOOTER MODULE -->
+    <footer class="site-footer">
+        <div class="container"><p>&copy; 2023 Museo AtizoKranos.</p></div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* =========================================
+   1. ROOT & VARIABLES (GLOBAL CONFIG)
+   ========================================= */
+:root {
+    /* Paleta de Colores AtizoKranos */
+    --primary: #2a9d8f;
+    --secondary: #38d0bd;
+    --accent-1: #38d0bd;
+    --accent-2: #1c6a61;
+    --bg-dark: #010404;
+    --text-light: #f1f1f1;
+    --text-muted: #a0a0a0;
+    
+    /* Tipografía */
+    --font-main: 'Inter', sans-serif;
+    
+    /* Espaciado y Layout */
+    --container-width: 1200px;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    
+    /* Transiciones */
+    --transition-std: all 0.3s ease-in-out;
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* CRÍTICO: Asegura que padding/border no aumenten el ancho total */
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita scroll horizontal indeseado */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilidad: Contenedor centralizado */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+/* =========================================
+   3. MODULE: HEADER & NAV
+   ========================================= */
+.site-header {
+    padding: var(--spacing-md) 0;
+    position: fixed; /* Fijo en la parte superior */
+    width: 100%;
+    top: 0;
+    z-index: 1000; /* Asegura que esté sobre el resto del contenido */
+    background: rgba(1, 4, 4, 0.85); /* Fondo semitransparente para efecto glassmorphism */
+    backdrop-filter: blur(10px); /* Desenfoca lo que pasa por detrás */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: -1px;
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-light);
+    transition: var(--transition-std);
+}
+
+.nav-link:hover {
+    color: var(--secondary);
+}
+
+/* =========================================
+   4. MODULE: HERO SECTION
+   ========================================= */
+.hero-section {
+    height: 100vh; /* Ocupa toda la altura de la ventana */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    /* Gradiente sutil usando los colores de la paleta */
+    background: radial-gradient(circle at top right, var(--accent-2) 0%, var(--bg-dark) 60%);
+}
+
+.hero-overlay {
+    /* Capa para oscurecer ligeramente el fondo si fuera una imagen */
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, var(--bg-dark));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Coloca el texto por encima del overlay */
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* Tipografía fluida: escala entre min y max */
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Efecto de texto coloreado */
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition-std);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px); /* Pequeña elevación al hover */
+    box-shadow: 0 6px 20px rgba(56, 208, 189, 0.6);
+}
+
+/* =========================================
+   5. MODULE: GALLERY GRID
+   ========================================= */
+.gallery-section {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--bg-dark);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-light);
+}
+
+/* GRID LAYOUT: La forma más robusta de hacer layouts 2D responsive */
+.cards-grid {
+    display: grid;
+    /* 
+       repeat(auto-fit, ...): Crea tantas columnas como quepan.
+       minmax(250px, 1fr): Cada columna mide al menos 250px, pero se estira (1fr) si hay espacio.
+       Esto elimina la necesidad de media queries complejas para el grid.
+    */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03); /* Fondo muy sutil */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-std);
+    cursor: pointer;
+}
+
+/* Efecto Hover: Elevación y borde */
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Decoración visual en el borde izquierdo al hacer hover */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary);
+    transform: scaleY(0); /* Inicialmente oculto */
+    transition: transform 0.3s ease;
+    transform-origin: bottom;
+}
+
+.card:hover::before {
+    transform: scaleY(1); /* Se expande al hacer hover */
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+}
+
+.card-content p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.card-link {
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--primary);
+    padding-bottom: 2px;
+}
+
+/* =========================================
+   6. MODULE: FOOTER
+   ========================================= */
+.site-footer {
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-note {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+/* =========================================
+   7. RESPONSIVE ADJUSTMENTS (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .nav-list {
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}

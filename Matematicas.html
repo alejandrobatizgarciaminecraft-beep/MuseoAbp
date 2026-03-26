@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Matemáticas | AtizoKranos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style.css">
+    
+    <!-- START: SPECIFIC CSS MODULE (MATE) -->
+    <!-- Añade esto a tu style.css o déjalo aquí para prototipado rápido -->
+    <style>
+        .math-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Grid estricto de 2 columnas */
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .video-card {
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Truco para mantener 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe, .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-caption {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            font-family: 'Montserrat', sans-serif; /* Requisito específico */
+        }
+        .video-caption h4 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        .video-caption p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        @media (max-width: 768px) {
+            .math-grid { grid-template-columns: 1fr; } /* Apilar en móvil */
+        }
+    </style>
+    <!-- END: SPECIFIC CSS MODULE (MATE) -->
+</head>
+<body>
+
+    <!-- REUSE: HEADER MODULE -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">AtizoKranos</a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="HistoriaYCivismo.html">Historia Y Cívica</a></li>
+                    <li><a href="Matematicas.html" class="active">Matemáticas</a></li>
+                    <li><a href="Quimica.html">Química</a></li>
+                    <li><a href="Español.html">Español</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- START: CONTENT MODULE (MATE) -->
+        <section class="container" style="padding-top: 8rem; padding-bottom: 4rem;">
+            <h1 class="hero-title" style="font-size: 3rem; text-align: center;">Sala de Matemáticas</h1>
+            <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Explora la lógica del universo a través de nuestros recursos multimedia.
+            </p>
+
+            <div class="math-grid">
+                <!-- Video 1 -->
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <!-- Placeholder de video -->
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="Video 1" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4>Introducción al Álgebra</h4>
+                        <p>Conceptos fundamentales y aplicaciones prácticas.</p>
+                    </div>
+                </article>
+
+                <!-- Video 2 -->
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="Video 2" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4>Geometría Euclidiana</h4>
+                        <p>Formas, espacios y demostraciones visuales.</p>
+                    </div>
+                </article>
+
+                <!-- Video 3 -->
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="Video 3" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4>Cálculo Diferencial</h4>
+                        <p>Entendiendo el cambio y el movimiento.</p>
+                    </div>
+                </article>
+
+                <!-- Video 4 -->
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="Video 4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <h4>Estadística Básica</h4>
+                        <p>Análisis de datos para la toma de decisiones.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- END: CONTENT MODULE (MATE) -->
+    </main>
+
+    <!-- REUSE: FOOTER MODULE -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2023 Museo AtizoKranos.</p>
+        </div>
+    </footer>
+</body>
+</html>
